@@ -57,11 +57,13 @@ class TestValidateRepoChecks(unittest.TestCase):
             bad.write_text(
                 "See [x](file:///tmp/secret.txt) and bare file:///etc/passwd\n",
                 encoding="utf-8",
+                newline="\n",
             )
             good = tmp / "good.md"
             good.write_text(
                 "Mention `file:///example` inline.\n\n```text\n[x](file:///example)\n```\n",
                 encoding="utf-8",
+                newline="\n",
             )
             errors: list[str] = []
             with mock.patch.object(validate_repo, "ROOT", tmp):
@@ -84,6 +86,7 @@ class TestValidateRepoChecks(unittest.TestCase):
                     ]
                 ),
                 encoding="utf-8",
+                newline="\n",
             )
             good = tmp / "Good.ps1"
             good.write_text(
@@ -100,6 +103,7 @@ class TestValidateRepoChecks(unittest.TestCase):
                     ]
                 ),
                 encoding="utf-8",
+                newline="\n",
             )
             errors: list[str] = []
             with mock.patch.object(validate_repo, "ROOT", tmp):
@@ -116,13 +120,14 @@ class TestValidateRepoChecks(unittest.TestCase):
             (tmp / "plugin.json").write_text(
                 json.dumps({"name": "demo", "unknownField": True}),
                 encoding="utf-8",
+                newline="\n",
             )
             errors: list[str] = []
             with mock.patch.object(validate_repo, "ROOT", tmp):
                 validate_repo.validate_skills(errors)
             self.assertTrue(any("unexpected top-level keys: unknownField" in e for e in errors), errors)
 
-            (tmp / "plugin.json").write_text("{not valid json", encoding="utf-8")
+            (tmp / "plugin.json").write_text("{not valid json", encoding="utf-8", newline="\n")
             errors = []
             with mock.patch.object(validate_repo, "ROOT", tmp):
                 validate_repo.validate_skills(errors)
@@ -174,29 +179,30 @@ class TestValidateRepoChecks(unittest.TestCase):
             linux_diag.mkdir(parents=True)
 
             # Orphan .sh script without metadata
-            (win_diag / "Orphan.sh").write_text("exit 0\n", encoding="utf-8")
+            (win_diag / "Orphan.sh").write_text("exit 0\n", encoding="utf-8", newline="\n")
 
             # Mismatched powershell metadata pointing to .sh
-            (win_diag / "Mismatch.sh").write_text("exit 0\n", encoding="utf-8")
+            (win_diag / "Mismatch.sh").write_text("exit 0\n", encoding="utf-8", newline="\n")
             (win_diag / "Mismatch.meta.json").write_text(
                 json.dumps(_base_meta("scripts/windows/diagnostics/Mismatch.sh", language="powershell")),
                 encoding="utf-8",
+                newline="\n",
             )
 
             # Dual companion files sharing one stem
-            (win_diag / "Dual.ps1").write_text("exit 0\n", encoding="utf-8")
-            (win_diag / "Dual.sh").write_text("exit 0\n", encoding="utf-8")
+            (win_diag / "Dual.ps1").write_text("exit 0\n", encoding="utf-8", newline="\n")
+            (win_diag / "Dual.sh").write_text("exit 0\n", encoding="utf-8", newline="\n")
             dual_meta = _base_meta("scripts/windows/diagnostics/Dual.ps1", language="powershell")
             dual_meta["id"] = "dual-script"
-            (win_diag / "Dual.meta.json").write_text(json.dumps(dual_meta), encoding="utf-8")
+            (win_diag / "Dual.meta.json").write_text(json.dumps(dual_meta), encoding="utf-8", newline="\n")
 
             # Valid bash companion script
-            (linux_diag / "Valid.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            (linux_diag / "Valid.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8", newline="\n")
             bash_meta = _base_meta(
                 "scripts/linux/diagnostics/Valid.sh", language="bash", platform="linux"
             )
             bash_meta["id"] = "valid-bash"
-            (linux_diag / "Valid.meta.json").write_text(json.dumps(bash_meta), encoding="utf-8")
+            (linux_diag / "Valid.meta.json").write_text(json.dumps(bash_meta), encoding="utf-8", newline="\n")
 
             errors: list[str] = []
             with mock.patch.object(validate_repo, "ROOT", tmp):
