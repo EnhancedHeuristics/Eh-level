@@ -1087,8 +1087,9 @@ def _req(url: str, method: str = "GET", headers: dict[str, str] | None = None, b
             raw = resp.read()
             return (resp.status, json.loads(raw.decode("utf-8")) if raw else None)
     except urllib.error.HTTPError as exc:
-        raw = exc.read()
-        return (exc.code, json.loads(raw.decode("utf-8")) if raw else None)
+        with exc:
+            raw = exc.read()
+            return (exc.code, json.loads(raw.decode("utf-8")) if raw else None)
 
 
 def run_self_test() -> int:

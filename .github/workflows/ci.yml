@@ -36,7 +36,7 @@ jobs:
         run: uv run --offline python tools/mock_level_api.py --self-test
 
       - name: Run Python structure & plugin manifest tests
-        run: uv run --offline python -m unittest discover -s tests -v
+        run: uv run --offline python -W error::ResourceWarning -m unittest discover -s tests -v
 
       - name: Run ShellCheck on shell scripts (if present)
         run: |
