@@ -1,4 +1,4 @@
-# TitanHold Level.io RMM Safety Rules
+# Eh Level.io RMM Safety Rules
 
 - Keep all `.ps1`, `.psm1`, and `.psd1` files dual-compatible with Windows PowerShell 5.1 and PowerShell 7+ (no PS7-only syntax or .NET Core-only APIs; UTF-8 without BOM, LF endings).
 - Exit explicitly (`exit 0` on success, non-zero on failure) and assume scripts run under `LOCAL SYSTEM` unless `.meta.json` specifies `current_user`.

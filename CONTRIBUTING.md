@@ -1,4 +1,4 @@
-# Contributing to `titanhold-level`
+# Contributing to `Eh-level`
 
 Human-facing counterpart to [AGENTS.md](./AGENTS.md). All contributors — human and AI — follow the same standards.
 
