@@ -36,3 +36,15 @@ GitHub Actions (`.github/workflows/ci.yml`) runs three required jobs on every pu
 3. **PowerShell 7 AST, Tests & PSScriptAnalyzer** (`windows-latest`).
 
 All `PSScriptAnalyzer` errors and warnings fail CI.
+
+## Multi-Language & CI Quality Standards
+
+- **PowerShell 5.1 & 7.4 Dual-Engine Parity:**
+  - Enforce [`PSScriptAnalyzerSettings.psd1`](./PSScriptAnalyzerSettings.psd1) (`PSUseCompatibleSyntax` for `5.1` and `7.4`) via `Invoke-ScriptAnalyzer -EnableExit` under both Windows PowerShell 5.1 and PowerShell 7.4 (`pwsh`).
+  - Use `Set-StrictMode -Version Latest` in entrypoints, validate module manifests (`Test-ModuleManifest`), forbid PS 7+-only operators (`&&`, `||`, `??`, `?.`) and removed PS 7 cmdlets, and standardize structured PowerShell unit/mock testing on **Pester v5**.
+- **Python Offline Tooling (`tools/`):**
+  - Keep `pyproject.toml` + `uv.lock` synchronized (`uv run --offline python` for `validate_repo.py`, `build_catalog.py --check`, and `mock_level_api.py --self-test`) and adopt `ruff` (`ruff check` + `ruff format --check`) and `mypy`.
+- **Shell Scripts:**
+  - Validate any `.sh` scripts with `ShellCheck` and enforce consistent POSIX/Bash formatting with `shfmt -d`.
+- **GitHub Actions Security (`zizmor`):**
+  - Pin workflow actions to full 40-char commit SHAs with `permissions: contents: read` and `persist-credentials: false`, retain CodeQL, and audit `.github/workflows/*.yml` with `zizmor`.
