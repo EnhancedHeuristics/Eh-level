@@ -1,11 +1,11 @@
-# titanhold-level
+# Eh-level
 
 > [!WARNING]
-> **Status: Alpha — Active Development, Not Ready for Public Use.** `titanhold-level` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `Eh-level` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
 
 Dual-use standalone toolkit **and** Antigravity plugin for **Level.io RMM**: Windows PowerShell 5.1 & 7+ endpoint scripts, REST API v2 tooling, declarative blueprints, verified knowledge docs, human guides, and Antigravity agent skills.
 
-Part of the TitanHold.ca infrastructure toolkit family.
+Part of the EnhancedHeuristics.ca (Eh) infrastructure toolkit family.
 
 > **Git SHA-256**: This repository uses the **SHA-256** Git object format (`64`-character commit IDs; requires Git 2.30+, 2.41+ recommended).
 

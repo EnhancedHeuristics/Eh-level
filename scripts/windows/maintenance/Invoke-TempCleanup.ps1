@@ -27,7 +27,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-if (-not ('TitanHold.SafeFileDelete' -as [type])) {
+if (-not ('EnhancedHeuristics.SafeFileDelete' -as [type])) {
     Add-Type -Language CSharp -TypeDefinition @'
 using System;
 using System.IO;
@@ -35,7 +35,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace TitanHold
+namespace EnhancedHeuristics
 {
     public static class SafeFileDelete
     {
@@ -340,7 +340,7 @@ function Clear-TargetDirectory {
                         continue
                     }
                     if ($PSCmdlet.ShouldProcess($file.FullName, 'Remove aged temp file')) {
-                        $delResult = [TitanHold.SafeFileDelete]::DeleteFileWithinRoot($rootFullPath, $file.FullName)
+                        $delResult = [EnhancedHeuristics.SafeFileDelete]::DeleteFileWithinRoot($rootFullPath, $file.FullName)
                         if ($delResult -eq 'deleted') {
                             $stats.files_deleted++
                             $stats.bytes_reclaimed += $size

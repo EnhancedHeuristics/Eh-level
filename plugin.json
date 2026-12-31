@@ -1,16 +1,16 @@
 {
-  "name": "titanhold-level",
-  "displayName": "TitanHold Level.io RMM Toolkit",
+  "name": "eh-level",
+  "displayName": "Eh Level.io RMM Toolkit",
   "version": "0.1.0",
   "logo": "assets/logo.svg",
   "description": "PowerShell 5.1 & 7+ endpoint scripts, REST API v2 module, declarative blueprints, knowledge base, and Antigravity skills for Level.io RMM.",
   "author": {
-    "name": "Andrew D. Paolucci (TitanHold.ca)"
+    "name": "Andrew D. Paolucci (EnhancedHeuristics.ca)"
   },
-  "homepage": "https://titanhold.ca",
+  "homepage": "https://enhancedheuristics.ca",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TitanHold/titanhold-level"
+    "url": "https://github.com/EnhancedHeuristics/Eh-level"
   },
   "suggestedPrompts": [
     "Scaffold a new PowerShell 5.1 & 7+ compatible Level.io endpoint script and .meta.json",

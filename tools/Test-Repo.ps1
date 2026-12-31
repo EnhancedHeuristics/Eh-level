@@ -359,7 +359,7 @@ if ($fallbackTest.Action -ne 'install') {
     $failures.Add('Resolve-LevelTagGate fallback policy failed.')
 }
 
-$tmpLockDir = Join-Path -Path ([IO.Path]::GetTempPath()) -ChildPath ('titanhold-level-locktest-' + [Guid]::NewGuid().ToString('N'))
+$tmpLockDir = Join-Path -Path ([IO.Path]::GetTempPath()) -ChildPath ('eh-level-locktest-' + [Guid]::NewGuid().ToString('N'))
 try {
     $lockRun = Invoke-WithLevelScriptLock -LockName 'unit-test' -LockDirectory $tmpLockDir -ScriptBlock { 'locked-ok' }
     if (-not $lockRun.Acquired -or $lockRun.Result -ne 'locked-ok') {
@@ -429,7 +429,7 @@ $null = Invoke-SmokeScript -RelativePath 'scripts/windows/remediation/Invoke-Wak
 $null = Invoke-SmokeScript -RelativePath 'scripts/windows/remediation/Invoke-WakeOnLan.ps1' -ScriptArgs @('-MacAddress', 'AA:BB:CC:DD:EE:FF', '-TargetCidr', '192.168.1.10/32', '-DryRun') -ExpectedExit 1
 $null = Invoke-SmokeScript -RelativePath 'scripts/windows/remediation/Repair-WindowsService.ps1' -ScriptArgs @('-ServiceName', 'Level', '-DryRun') -ExpectedExit 1
 $wingetBad = Invoke-SmokeScript -RelativePath 'scripts/windows/software/Test-WingetPackage.ps1' -ScriptArgs @('-PackageId', '--help') -ExpectedExit 1
-if ($wingetBad.Output -notmatch 'Invalid PackageId format') {
+if ($wingetBad.Output -notmatch 'Invalid\s+PackageId\s+format') {
     $failures.Add("Test-WingetPackage '--help' did not fail PackageId validation: $($wingetBad.Output)")
 }
 

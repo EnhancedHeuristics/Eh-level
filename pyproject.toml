@@ -1,5 +1,5 @@
 [project]
-name = "titanhold-level"
+name = "eh-level"
 version = "0.1.0"
 description = "PowerShell 5.1 & 7+ endpoint scripts, REST API v2 module, declarative blueprints, knowledge base, and Antigravity skills for Level.io RMM."
 readme = "README.md"

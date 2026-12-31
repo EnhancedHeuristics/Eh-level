@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline repository validator for titanhold-level (stdlib only)."""
+"""Offline repository validator for Eh-level (stdlib only)."""
 
 from __future__ import annotations
 
