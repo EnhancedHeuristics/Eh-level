@@ -13,7 +13,9 @@
       "monitor_policy_ref": "windows-baseline-health",
       "conditions": {
         "os": ["windows"],
-        "status": "online"
+        "status": "online",
+        "tags_include": ["script-allow"],
+        "tags_exclude": ["script-block"]
       }
     },
     "variables": [
@@ -58,7 +60,8 @@
     "Create the custom field last_remediation_note (Text) if tracking last remediation output.",
     "Create an Automation with the Remediation (Monitor Alert) trigger linked to your Windows service monitor policy.",
     "Add the Run Script action, configure parameter binding using a safe single-quoted here-string (@' ... '@) if pasting {{service_name}} into a wrapper script (see knowledge/scripting-and-variables.md), and map full stdout under Additional options to remediation_result.",
-    "Add conditional Set Custom Field and failure Notification actions; verify exact condition expression syntax in the Level.io UI."
+    "Add conditional Set Custom Field and failure Notification actions; verify exact condition expression syntax in the Level.io UI.",
+    "Apply Tag-Gate conditions (require tag 'script-allow' and exclude 'script-block' per blueprints/custom-fields/tag-gate-schema.json) before enabling fleet execution."
   ],
   "last_reviewed": "2026-12-21"
 }

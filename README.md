@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-light.svg">
+    <img alt="Enhanced Heuristics" src="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg" width="380">
+  </picture>
+</div>
+
 # Eh-level
 
 > [!WARNING]
@@ -70,8 +78,15 @@ uv run --offline python tools\build_catalog.py
 # Validate repo hygiene, schemas, duplicate IDs, relative links, and skills
 uv run --offline python tools\validate_repo.py
 
+# Run offline mock Level.io API v2 self-test & Python unit tests
+uv run --offline python tools\mock_level_api.py --self-test
+uv run --offline python -W error::ResourceWarning -O -m unittest discover -s tests -v
+
 # AST parse, unit tests, and optional PSScriptAnalyzer
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\Test-Repo.ps1
+
+# Loopback E2E integration tests against mock_level_api.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\Test-LevelApiOffline.ps1
 ```
 
 ### Scaffold New Content (No AI Required)
@@ -100,3 +115,16 @@ Disconnect-LevelApi
 
 - Never commit `.env`, API keys, webhook secrets, live agent `--key` values, `downloads.level.io` enrollment commands, or exported device CSV/JSON files.
 - `exports/`, `logs/`, `secrets/`, and `.env` are gitignored, and `tools/validate_repo.py` scans for common secret patterns.
+
+## Use as an Antigravity Plugin or Workspace
+
+- **As a workspace**: Open this folder directly — `.agents/skills.json` registers `skills/`, and `AGENTS.md` loads workspace guardrails.
+- **As a plugin**: Copy or symlink this repo into `~/.gemini/config/plugins/eh-level/` (Windows: `%USERPROFILE%\.gemini\config\plugins\eh-level\`).
+
+## Security
+
+Report vulnerabilities privately via [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/Eh-level/security/advisories/new) or email `security@enhancedheuristics.ca` (see [`SECURITY.md`](SECURITY.md)).
+
+## License
+
+MIT License — Copyright (c) 2026-2027 Andrew D. Paolucci / EnhancedHeuristics.ca. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

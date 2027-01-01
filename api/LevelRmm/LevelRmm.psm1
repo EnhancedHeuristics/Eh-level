@@ -1009,7 +1009,9 @@ function Get-LevelDevice {
     .DESCRIPTION
         WARNING (F-10): Specifying -Include 'recovery_keys' returns plaintext BitLocker
         or FileVault recovery passwords. Handle responses as sensitive secrets and avoid
-        logging them or exposing them to LLM/MCP contexts.
+        logging them or exposing them to LLM/MCP contexts. Pass -AllowRecoveryKeys (or
+        set $env:LEVEL_API_ALLOW_RECOVERY_KEYS = '1') to acknowledge secret retrieval
+        explicitly without a warning.
     #>
     [CmdletBinding()]
     param(
@@ -1022,6 +1024,7 @@ function Get-LevelDevice {
         [Parameter(Mandatory = $false)]
         [ValidateSet('operating_system', 'cpus', 'memory', 'disks', 'recovery_keys', 'network_interfaces', 'motherboard', 'security')]
         [string[]]$Include,
+        [Parameter(Mandatory = $false)][switch]$AllowRecoveryKeys,
         [Parameter(Mandatory = $false)][ValidateRange(1, 100)][int]$Limit = 100,
         [Parameter(Mandatory = $false)][ValidateRange(1, 500)][int]$MaxPages = 50,
         [Parameter(Mandatory = $false)][ValidateRange(0, 100000)][int]$TotalLimit = 0,
@@ -1030,6 +1033,9 @@ function Get-LevelDevice {
 
     $q = @{}
     if ($null -ne $Include) {
+        if (($Include -contains 'recovery_keys') -and -not $AllowRecoveryKeys -and ($env:LEVEL_API_ALLOW_RECOVERY_KEYS -ne '1')) {
+            Write-Warning "F-10 safeguard: -Include 'recovery_keys' returns plaintext disk recovery keys. Pass -AllowRecoveryKeys or set LEVEL_API_ALLOW_RECOVERY_KEYS=1 to confirm."
+        }
         foreach ($item in $Include) {
             $q["include_$item"] = 'true'
         }

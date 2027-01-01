@@ -21,6 +21,11 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VAR_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 EXIT_CODE_KEY_RE = re.compile(r"^\d+$")
+PROTECTED_TITLE_RE = re.compile(
+    r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)",
+    re.IGNORECASE | re.DOTALL,
+)
+TITANHOLD_RE = re.compile(r"titanhold", re.IGNORECASE)
 MAX_TRACKED_TEXT_BYTES = 5 * 1024 * 1024
 
 SCRIPT_META_REQUIRED = {
@@ -391,6 +396,12 @@ def validate_text_hygiene(
         for label, pattern in FORBIDDEN_CONTENT_PATTERNS:
             if pattern.search(text):
                 errors.append(f"{rel}: potential secret detected ({label})")
+
+        if rel != "tools/validate_repo.py":
+            if PROTECTED_TITLE_RE.search(text):
+                errors.append(f"{rel}: protected title restriction violated")
+            if TITANHOLD_RE.search(text) and rel != "docs/MULTI_FRONTIER_AUDIT_2027-01-01.md":
+                errors.append(f"{rel}: cross-org TitanHold reference forbidden")
 
         if path.suffix.lower() in {".ps1", ".psm1", ".psd1"}:
             stripped_ps = _strip_ps_strings_and_comments(text)
@@ -851,10 +862,17 @@ def validate_catalog(errors: list[str]) -> None:
         errors.append("docs/CATALOG.md: out of date (run tools/build_catalog.py)")
 
 
+def validate_governance(errors: list[str]) -> None:
+    sec_path = ROOT / "SECURITY.md"
+    if not sec_path.is_file() or sec_path.stat().st_size == 0:
+        errors.append("SECURITY.md: missing or empty required root security policy")
+
+
 def main() -> int:
     errors: list[str] = []
     files, tracked = iter_repo_files()
     validate_text_hygiene(files, errors, tracked)
+    validate_governance(errors)
     validate_schemas(errors)
     validate_scripts_tree(errors)
     validate_blueprints(errors)

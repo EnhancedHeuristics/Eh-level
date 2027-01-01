@@ -12,7 +12,9 @@
       "type": "schedule",
       "cadence": "daily",
       "conditions": {
-        "os": ["windows"]
+        "os": ["windows"],
+        "tags_include": ["script-allow"],
+        "tags_exclude": ["script-block"]
       }
     },
     "actions": [
@@ -44,7 +46,8 @@
     "Upload scripts/windows/inventory/Get-DeviceSummary.ps1 to the Level.io Script Library.",
     "Ensure custom field last_inventory_utc (Text) and tag needs-reboot exist in Workspace settings.",
     "Create a daily scheduled Automation targeting Windows endpoints and map stdout to device_summary_json.",
-    "Confirm how your tenant evaluates JSON substring or script exit code conditions before enabling tag actions."
+    "Confirm how your tenant evaluates JSON substring or script exit code conditions before enabling tag actions.",
+    "Include Tag-Gate filters (require 'script-allow' and exclude 'script-block' per blueprints/custom-fields/tag-gate-schema.json) on scheduled automation triggers."
   ],
   "last_reviewed": "2026-12-21"
 }
